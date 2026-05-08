@@ -1,0 +1,4 @@
+FROM vllm/vllm-openai:v0.10.0
+RUN pip install --no-cache-dir \
+    -i https://pypi.tuna.tsinghua.edu.cn/simple \
+    pandas datasets numpy

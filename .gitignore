@@ -1,0 +1,6 @@
+hf-cache/
+dl-env/
+datasets/
+*.tar.gz
+__pycache__/
+*.pyc
