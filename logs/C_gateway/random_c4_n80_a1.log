@@ -1,0 +1,44 @@
+INFO 05-09 20:55:06 [__init__.py:235] Automatically detected platform cuda.
+  0%|          | 0/80 [00:00<?, ?it/s]Namespace(backend='openai-chat', base_url='https://api.gonkascan.com', host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', dataset_name='random', dataset_path=None, no_stream=False, max_concurrency=4, model='Qwen/Qwen3-235B-A22B-Instruct-2507-FP8', tokenizer='/models/Qwen3-235B-A22B-Instruct-2507-FP8', use_beam_search=False, num_prompts=80, logprobs=None, request_rate=inf, burstiness=1.0, seed=42, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=['phase=C_gateway', 'dataset=random', 'concurrency=4'], result_dir='/results', result_filename='random_c4_n80.json', ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, random_input_len=1024, random_output_len=256, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+Initial test run completed. Starting main benchmark run...
+Traffic request rate: inf RPS.
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 4
+  1%|▏         | 1/80 [00:21<27:58, 21.24s/it]  2%|▎         | 2/80 [00:36<22:46, 17.53s/it]  6%|▋         | 5/80 [00:36<06:21,  5.08s/it]  8%|▊         | 6/80 [00:37<04:49,  3.91s/it]  9%|▉         | 7/80 [00:42<05:12,  4.28s/it] 10%|█         | 8/80 [00:47<05:20,  4.45s/it] 12%|█▎        | 10/80 [01:15<10:10,  8.71s/it] 18%|█▊        | 14/80 [01:33<06:55,  6.30s/it] 21%|██▏       | 17/80 [01:33<04:10,  3.97s/it] 22%|██▎       | 18/80 [02:54<16:06, 15.59s/it] 28%|██▊       | 22/80 [03:00<08:48,  9.12s/it] 29%|██▉       | 23/80 [03:20<10:07, 10.65s/it] 32%|███▎      | 26/80 [03:29<06:58,  7.75s/it] 34%|███▍      | 27/80 [03:31<06:03,  6.85s/it] 38%|███▊      | 30/80 [04:36<10:37, 12.76s/it] 39%|███▉      | 31/80 [05:16<13:51, 16.98s/it] 41%|████▏     | 33/80 [05:18<09:25, 12.03s/it] 44%|████▍     | 35/80 [05:24<06:55,  9.24s/it] 45%|████▌     | 36/80 [05:39<07:37, 10.41s/it] 49%|████▉     | 39/80 [05:47<04:44,  6.95s/it] 50%|█████     | 40/80 [06:34<09:17, 13.94s/it] 54%|█████▍    | 43/80 [06:52<06:30, 10.54s/it] 55%|█████▌    | 44/80 [07:04<06:25, 10.70s/it] 59%|█████▉    | 47/80 [07:55<07:22, 13.41s/it] 60%|██████    | 48/80 [08:01<06:26, 12.07s/it] 64%|██████▍   | 51/80 [08:26<05:06, 10.57s/it] 68%|██████▊   | 54/80 [08:41<03:39,  8.44s/it] 71%|███████▏  | 57/80 [09:03<03:05,  8.06s/it] 75%|███████▌  | 60/80 [09:15<02:14,  6.73s/it] 76%|███████▋  | 61/80 [09:23<02:11,  6.94s/it] 78%|███████▊  | 62/80 [09:24<01:46,  5.91s/it] 80%|████████  | 64/80 [09:48<02:06,  7.91s/it] 85%|████████▌ | 68/80 [10:23<01:39,  8.33s/it] 90%|█████████ | 72/80 [10:52<01:02,  7.81s/it] 95%|█████████▌| 76/80 [11:17<00:29,  7.30s/it]100%|██████████| 80/80 [11:26<00:00,  5.55s/it]100%|██████████| 80/80 [11:26<00:00,  8.58s/it]
+============ Serving Benchmark Result ============
+Successful requests:                     78        
+Benchmark duration (s):                  686.44    
+Total input tokens:                      79802     
+Total generated tokens:                  28466     
+Request throughput (req/s):              0.11      
+Output token throughput (tok/s):         41.47     
+Total Token throughput (tok/s):          157.72    
+---------------Time to First Token----------------
+Mean TTFT (ms):                          24715.83  
+Median TTFT (ms):                        17185.37  
+P99 TTFT (ms):                           103610.98 
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          36.05     
+Median TPOT (ms):                        22.80     
+P99 TPOT (ms):                           134.49    
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           27.71     
+Median ITL (ms):                         0.02      
+P99 ITL (ms):                            291.72    
+==================================================
+      59.80     
+Total Token throughput (tok/s):          239.23    
+---------------Time to First Token----------------
+Mean TTFT (ms):                          16486.67  
+Median TTFT (ms):                        12909.32  
+P99 TTFT (ms):                           71382.60  
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          18.08     
+Median TPOT (ms):                        15.29     
+P99 TPOT (ms):                           102.99    
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           17.43     
+Median ITL (ms):                         0.02      
+P99 ITL (ms):                            295.16    
+==================================================

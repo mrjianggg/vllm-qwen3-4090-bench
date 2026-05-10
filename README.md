@@ -1,32 +1,58 @@
-# vLLM Benchmark — Qwen3-235B-A22B-FP8 on 8x RTX 4090 PCIe
+# gonkascan API Benchmark — Qwen3-235B-A22B-FP8
 
-Full benchmark of Qwen3-235B-A22B-Instruct-2507-FP8 on a non-NVLink consumer-GPU cluster (8x RTX 4090 48GB, PCIe Gen4 x16, dual-NUMA).
+Production benchmark of the gonkascan API gateway (https://api.gonkascan.com), serving Qwen/Qwen3-235B-A22B-Instruct-2507-FP8.
 
 ## TL;DR
 
-- Phase A (out-of-box, eager): 8.4 to 317 tok/s output throughput (c=1 to c=64)
-- Phase B (tuned, CUDA Graph + FlashInfer + 16K batched): 24.3 to 312 tok/s
-- Surprise: tuning helps only at low concurrency. At c=64, Phase B is ~3% slower than A on both datasets.
-- Larger max-num-batched-tokens (8K to 16K) regressed TTFT median by +77% at c=64 random with no throughput gain.
+- Peak throughput: **336.9 tok/s output** at sharegpt c=32 (with 62% success rate at that concurrency)
+- Single-request: ~21 tok/s, suggesting backend on H100/H200 NVLink-class hardware
+- Rate limit is enforced at TLS layer (connection reset) instead of HTTP 429 — breaks standard client retry
+- Initial unprotected benchmark accidentally crashed the upstream after ~640 requests, validating the need for gateway-level rate limiting
 
-See REPORT.md for the full report (hardware, methodology, findings, asks for the vLLM team).
+See [REPORT.md](REPORT.md) for full methodology, results, error analysis, findings, and asks for the operations team.
 
 ## Contents
 
-- REPORT.md — Full benchmark report
-- DISCUSSION_POST.md — Short version for GitHub Discussion submission
-- results/phaseA-eager/ — Raw JSON, 10 runs (out-of-box config)
-- results/phaseB-tuned/ — Raw JSON, 10 runs (tuned config)
-- logs/ — Server startup logs + per-run benchmark client logs
-- scripts/ — Server startup scripts, benchmark matrix runner, aggregator
+- **[REPORT.md](REPORT.md)** — Full benchmark report
+- **[results/phaseC-gateway/](results/phaseC-gateway/)** — Raw JSON output from `benchmark_serving.py` (10 runs across concurrency 1/4/16/32/64 × random/sharegpt)
+- **[logs/](logs/)** — Per-run benchmark client logs and aggregate output
+- **[scripts/](scripts/)** — Matrix runner, aggregator, Dockerfile, and required client patch
 
-## Quick Reproduction
+## Quick reproduction
 
-    bash scripts/serve.sh                  # Phase A: 4.5 min boot
-    bash scripts/run_matrix.sh A_eager     # 90 min, 10 runs
-    docker rm -f vllm-server
-    bash scripts/serve_tuned.sh            # Phase B: 3 min boot
-    bash scripts/run_matrix.sh B_tuned     # 22 min, 10 runs
-    python3 scripts/aggregate.py           # Compare A vs B
+Build the client image:
 
-vLLM v0.10.0 image, NVIDIA driver 570.207, CUDA 12.8.
+    cd scripts && docker build -t vllm-bench-client:v0.10.0 -f Dockerfile.bench .
+
+Set API key (input is hidden):
+
+    read -s -p "Paste API key: " GONKA_API_KEY && echo
+    export GONKA_API_KEY
+
+Run the matrix (~85 minutes including retries):
+
+    bash scripts/run_matrix_gateway_v2.sh
+
+Aggregate results:
+
+    python3 scripts/aggregate_v2.py
+
+## Concurrency grid
+
+| Concurrency | Random prompts | ShareGPT prompts |
+|---|---|---|
+| 1 | 30 | 30 |
+| 4 | 80 | 80 |
+| 16 | 200 | 200 |
+| 32 | 200 | 200 |
+| 64 | 200 | 200 |
+
+## Required patch
+
+The gateway rejects multimodal-array form of `messages.content` (returns HTTP 422). The benchmark tool's default sends multimodal-array; [scripts/patched/backend_request_func.py](scripts/patched/backend_request_func.py) sends plain-string instead. The runner mounts this file into the benchmark container automatically.
+
+## Tool
+
+vLLM benchmark_serving.py from `vllm/vllm-openai:v0.10.0` Docker image, against the OpenAI-compatible `/v1/chat/completions` endpoint.
+
+Backend stack observed in response headers: Cloudflare (cf-ray) → Caddy (via 1.1) → upstream LLM serving cluster.
