@@ -1,0 +1,675 @@
+[15:57:39] Warm-up...
+
+================================================================
+[15:57:39] Phase=D_gateway | Dataset=random | Conc=4 | N=30
+================================================================
+INFO 05-11 00:57:47 [__init__.py:235] Automatically detected platform cuda.
+Namespace(backend='openai-chat', base_url='https://api.gonkascan.com', host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', dataset_name='random', dataset_path=None, no_stream=False, max_concurrency=4, model='Qwen/Qwen3-235B-A22B-Instruct-2507-FP8', tokenizer='/models/Qwen3-235B-A22B-Instruct-2507-FP8', use_beam_search=False, num_prompts=30, logprobs=None, request_rate=inf, burstiness=1.0, seed=42, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=['phase=D_gateway', 'dataset=random', 'concurrency=4'], result_dir='/results', result_filename='random_c4_n30.json', ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, random_input_len=1024, random_output_len=256, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+Initial test run completed. Starting main benchmark run...
+Traffic request rate: inf RPS.
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 4
+  0%|          | 0/30 [00:00<?, ?it/s]  3%|▎         | 1/30 [00:08<04:04,  8.44s/it]  7%|▋         | 2/30 [00:17<04:07,  8.83s/it] 17%|█▋        | 5/30 [00:23<01:39,  3.97s/it] 20%|██        | 6/30 [00:28<01:39,  4.13s/it] 27%|██▋       | 8/30 [00:28<00:53,  2.43s/it] 30%|███       | 9/30 [00:32<00:59,  2.83s/it] 33%|███▎      | 10/30 [00:56<02:40,  8.03s/it] 40%|████      | 12/30 [00:56<01:25,  4.74s/it] 43%|████▎     | 13/30 [01:00<01:17,  4.56s/it] 47%|████▋     | 14/30 [01:04<01:11,  4.45s/it] 57%|█████▋    | 17/30 [01:11<00:42,  3.28s/it] 60%|██████    | 18/30 [01:17<00:45,  3.79s/it] 70%|███████   | 21/30 [01:22<00:25,  2.85s/it] 73%|███████▎  | 22/30 [01:24<00:22,  2.78s/it] 80%|████████  | 24/30 [01:24<00:11,  1.87s/it] 83%|████████▎ | 25/30 [01:30<00:13,  2.66s/it] 87%|████████▋ | 26/30 [01:42<00:18,  4.63s/it] 97%|█████████▋| 29/30 [02:04<00:06,  6.00s/it]100%|██████████| 30/30 [02:05<00:00,  4.93s/it]100%|██████████| 30/30 [02:05<00:00,  4.17s/it]
+============ Serving Benchmark Result ============
+Successful requests:                     30        
+Benchmark duration (s):                  125.22    
+Total input tokens:                      30669     
+Total generated tokens:                  10187     
+Request throughput (req/s):              0.24      
+Output token throughput (tok/s):         81.35     
+Total Token throughput (tok/s):          326.27    
+---------------Time to First Token----------------
+Mean TTFT (ms):                          10703.78  
+Median TTFT (ms):                        7767.09   
+P99 TTFT (ms):                           27962.37  
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          14.46     
+Median TPOT (ms):                        12.42     
+P99 TPOT (ms):                           78.14     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           13.14     
+Median ITL (ms):                         0.02      
+P99 ITL (ms):                            293.44    
+==================================================
+[15:59:57] ✅ random_c4_n30 OK
+
+================================================================
+[16:00:07] Phase=D_gateway | Dataset=random | Conc=1 | N=30
+================================================================
+INFO 05-11 01:00:15 [__init__.py:235] Automatically detected platform cuda.
+  0%|          | 0/30 [00:00<?, ?it/s]Namespace(backend='openai-chat', base_url='https://api.gonkascan.com', host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', dataset_name='random', dataset_path=None, no_stream=False, max_concurrency=1, model='Qwen/Qwen3-235B-A22B-Instruct-2507-FP8', tokenizer='/models/Qwen3-235B-A22B-Instruct-2507-FP8', use_beam_search=False, num_prompts=30, logprobs=None, request_rate=inf, burstiness=1.0, seed=42, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=['phase=D_gateway', 'dataset=random', 'concurrency=1'], result_dir='/results', result_filename='random_c1_n30.json', ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, random_input_len=1024, random_output_len=256, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+Initial test run completed. Starting main benchmark run...
+Traffic request rate: inf RPS.
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 1
+  3%|▎         | 1/30 [00:08<04:04,  8.43s/it]  7%|▋         | 2/30 [00:12<02:38,  5.65s/it] 10%|█         | 3/30 [00:23<03:41,  8.21s/it] 13%|█▎        | 4/30 [00:45<05:53, 13.58s/it] 17%|█▋        | 5/30 [00:48<04:05,  9.82s/it] 20%|██        | 6/30 [00:55<03:35,  8.97s/it] 23%|██▎       | 7/30 [01:06<03:37,  9.47s/it] 27%|██▋       | 8/30 [01:09<02:48,  7.65s/it] 30%|███       | 9/30 [01:18<02:45,  7.89s/it] 33%|███▎      | 10/30 [01:26<02:37,  7.87s/it] 37%|███▋      | 11/30 [01:35<02:38,  8.32s/it] 40%|████      | 12/30 [01:50<03:07, 10.40s/it] 43%|████▎     | 13/30 [01:56<02:35,  9.15s/it] 47%|████▋     | 14/30 [02:07<02:34,  9.66s/it] 50%|█████     | 15/30 [02:13<02:07,  8.52s/it] 53%|█████▎    | 16/30 [02:30<02:35, 11.12s/it] 57%|█████▋    | 17/30 [02:35<01:58,  9.13s/it] 60%|██████    | 18/30 [02:43<01:44,  8.70s/it] 63%|██████▎   | 19/30 [02:54<01:45,  9.59s/it] 67%|██████▋   | 20/30 [03:06<01:43, 10.37s/it] 70%|███████   | 21/30 [03:38<02:30, 16.71s/it] 73%|███████▎  | 22/30 [04:08<02:44, 20.59s/it] 77%|███████▋  | 23/30 [04:13<01:51, 15.99s/it] 80%|████████  | 24/30 [04:13<01:08, 11.35s/it] 83%|████████▎ | 25/30 [04:20<00:50, 10.07s/it] 87%|████████▋ | 26/30 [04:30<00:39,  9.87s/it] 90%|█████████ | 27/30 [04:47<00:36, 12.20s/it] 93%|█████████▎| 28/30 [04:52<00:19,  9.78s/it] 97%|█████████▋| 29/30 [05:11<00:12, 12.54s/it]100%|██████████| 30/30 [05:18<00:00, 10.95s/it]100%|██████████| 30/30 [05:18<00:00, 10.61s/it]
+============ Serving Benchmark Result ============
+Successful requests:                     29        
+Benchmark duration (s):                  318.26    
+Total input tokens:                      29646     
+Total generated tokens:                  11317     
+Request throughput (req/s):              0.09      
+Output token throughput (tok/s):         35.56     
+Total Token throughput (tok/s):          128.71    
+---------------Time to First Token----------------
+Mean TTFT (ms):                          2061.35   
+Median TTFT (ms):                        1995.32   
+P99 TTFT (ms):                           2573.44   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          23.59     
+Median TPOT (ms):                        23.79     
+P99 TPOT (ms):                           69.04     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           22.76     
+Median ITL (ms):                         0.03      
+P99 ITL (ms):                            298.72    
+==================================================
+[16:05:45] ✅ random_c1_n30 OK
+
+================================================================
+[16:05:55] Phase=D_gateway | Dataset=random | Conc=4 | N=80
+================================================================
+INFO 05-11 01:06:03 [__init__.py:235] Automatically detected platform cuda.
+  0%|          | 0/80 [00:00<?, ?it/s]Namespace(backend='openai-chat', base_url='https://api.gonkascan.com', host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', dataset_name='random', dataset_path=None, no_stream=False, max_concurrency=4, model='Qwen/Qwen3-235B-A22B-Instruct-2507-FP8', tokenizer='/models/Qwen3-235B-A22B-Instruct-2507-FP8', use_beam_search=False, num_prompts=80, logprobs=None, request_rate=inf, burstiness=1.0, seed=42, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=['phase=D_gateway', 'dataset=random', 'concurrency=4'], result_dir='/results', result_filename='random_c4_n80.json', ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, random_input_len=1024, random_output_len=256, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+Initial test run completed. Starting main benchmark run...
+Traffic request rate: inf RPS.
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 4
+  1%|▏         | 1/80 [00:25<33:28, 25.42s/it]  2%|▎         | 2/80 [00:26<14:07, 10.87s/it]  6%|▋         | 5/80 [00:32<05:42,  4.56s/it]  8%|▊         | 6/80 [00:37<05:41,  4.61s/it] 11%|█▏        | 9/80 [00:46<04:37,  3.91s/it] 12%|█▎        | 10/80 [00:53<05:06,  4.38s/it] 14%|█▍        | 11/80 [00:59<05:28,  4.77s/it] 15%|█▌        | 12/80 [01:10<07:17,  6.44s/it] 16%|█▋        | 13/80 [01:29<10:39,  9.54s/it] 18%|█▊        | 14/80 [01:36<09:41,  8.81s/it] 19%|█▉        | 15/80 [01:40<08:03,  7.43s/it] 20%|██        | 16/80 [02:04<13:02, 12.23s/it] 22%|██▎       | 18/80 [02:04<07:01,  6.80s/it] 24%|██▍       | 19/80 [02:15<07:49,  7.69s/it] 25%|██▌       | 20/80 [02:17<06:15,  6.26s/it] 29%|██▉       | 23/80 [02:22<03:38,  3.84s/it] 30%|███       | 24/80 [02:27<03:52,  4.16s/it] 34%|███▍      | 27/80 [02:44<04:17,  4.85s/it] 35%|███▌      | 28/80 [02:45<03:35,  4.14s/it] 39%|███▉      | 31/80 [02:50<02:31,  3.09s/it] 40%|████      | 32/80 [02:56<02:47,  3.49s/it] 44%|████▍     | 35/80 [03:00<01:59,  2.65s/it] 45%|████▌     | 36/80 [03:07<02:25,  3.30s/it] 49%|████▉     | 39/80 [03:12<01:46,  2.59s/it] 50%|█████     | 40/80 [04:12<08:10, 12.27s/it] 51%|█████▏    | 41/80 [04:15<06:45, 10.41s/it] 52%|█████▎    | 42/80 [04:17<05:23,  8.52s/it] 54%|█████▍    | 43/80 [04:19<04:21,  7.07s/it] 55%|█████▌    | 44/80 [04:19<03:13,  5.37s/it] 56%|█████▋    | 45/80 [04:23<02:52,  4.93s/it] 57%|█████▊    | 46/80 [04:23<02:04,  3.66s/it] 59%|█████▉    | 47/80 [04:25<01:44,  3.16s/it] 60%|██████    | 48/80 [04:27<01:32,  2.88s/it] 61%|██████▏   | 49/80 [04:28<01:08,  2.21s/it] 62%|██████▎   | 50/80 [04:31<01:16,  2.56s/it] 65%|██████▌   | 52/80 [04:33<00:50,  1.79s/it] 66%|██████▋   | 53/80 [04:36<00:53,  1.98s/it] 68%|██████▊   | 54/80 [04:38<00:54,  2.08s/it] 69%|██████▉   | 55/80 [04:39<00:44,  1.79s/it] 70%|███████   | 56/80 [04:39<00:32,  1.36s/it] 71%|███████▏  | 57/80 [04:42<00:41,  1.82s/it] 72%|███████▎  | 58/80 [04:44<00:37,  1.72s/it] 74%|███████▍  | 59/80 [04:46<00:39,  1.88s/it] 75%|███████▌  | 60/80 [04:47<00:34,  1.71s/it] 76%|███████▋  | 61/80 [04:49<00:34,  1.82s/it] 78%|███████▊  | 62/80 [04:52<00:37,  2.08s/it] 79%|███████▉  | 63/80 [04:52<00:27,  1.60s/it] 80%|████████  | 64/80 [04:55<00:31,  1.97s/it] 81%|████████▏ | 65/80 [04:55<00:21,  1.44s/it] 82%|████████▎ | 66/80 [04:56<00:18,  1.31s/it] 84%|████████▍ | 67/80 [04:57<00:13,  1.07s/it] 85%|████████▌ | 68/80 [05:02<00:27,  2.29s/it] 86%|████████▋ | 69/80 [05:04<00:22,  2.02s/it] 88%|████████▊ | 70/80 [05:05<00:17,  1.72s/it] 89%|████████▉ | 71/80 [05:05<00:12,  1.37s/it] 90%|█████████ | 72/80 [05:08<00:14,  1.82s/it] 91%|█████████▏| 73/80 [05:11<00:14,  2.04s/it] 92%|█████████▎| 74/80 [05:11<00:10,  1.71s/it] 94%|█████████▍| 75/80 [05:16<00:12,  2.54s/it] 95%|█████████▌| 76/80 [05:16<00:07,  1.85s/it] 96%|█████████▋| 77/80 [05:17<00:04,  1.49s/it] 98%|█████████▊| 78/80 [05:24<00:06,  3.22s/it] 99%|█████████▉| 79/80 [05:24<00:02,  2.34s/it]100%|██████████| 80/80 [05:25<00:00,  1.88s/it]100%|██████████| 80/80 [05:25<00:00,  4.07s/it]
+============ Serving Benchmark Result ============
+Successful requests:                     80        
+Benchmark duration (s):                  325.69    
+Total input tokens:                      81850     
+Total generated tokens:                  22808     
+Request throughput (req/s):              0.25      
+Output token throughput (tok/s):         70.03     
+Total Token throughput (tok/s):          321.34    
+---------------Time to First Token----------------
+Mean TTFT (ms):                          11095.57  
+Median TTFT (ms):                        2272.99   
+P99 TTFT (ms):                           87424.80  
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          18.77     
+Median TPOT (ms):                        22.91     
+P99 TPOT (ms):                           64.05     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           17.71     
+Median ITL (ms):                         0.02      
+P99 ITL (ms):                            343.02    
+==================================================
+[16:11:40] ✅ random_c4_n80 OK
+
+================================================================
+[16:11:50] Phase=D_gateway | Dataset=random | Conc=16 | N=200
+================================================================
+INFO 05-11 01:11:57 [__init__.py:235] Automatically detected platform cuda.
+  0%|          | 0/200 [00:00<?, ?it/s]Namespace(backend='openai-chat', base_url='https://api.gonkascan.com', host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', dataset_name='random', dataset_path=None, no_stream=False, max_concurrency=16, model='Qwen/Qwen3-235B-A22B-Instruct-2507-FP8', tokenizer='/models/Qwen3-235B-A22B-Instruct-2507-FP8', use_beam_search=False, num_prompts=200, logprobs=None, request_rate=inf, burstiness=1.0, seed=42, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=['phase=D_gateway', 'dataset=random', 'concurrency=16'], result_dir='/results', result_filename='random_c16_n200.json', ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, random_input_len=1024, random_output_len=256, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+Initial test run completed. Starting main benchmark run...
+Traffic request rate: inf RPS.
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 16
+  0%|          | 1/200 [00:02<09:00,  2.72s/it]  1%|          | 2/200 [00:04<06:13,  1.89s/it]  2%|▏         | 3/200 [00:04<04:26,  1.35s/it]  4%|▎         | 7/200 [00:04<01:16,  2.54it/s]  4%|▍         | 9/200 [00:05<01:03,  3.00it/s]  6%|▌         | 11/200 [00:06<01:30,  2.08it/s]  6%|▌         | 12/200 [00:07<01:25,  2.19it/s]  6%|▋         | 13/200 [00:07<01:12,  2.59it/s]  7%|▋         | 14/200 [00:08<01:32,  2.02it/s]  8%|▊         | 15/200 [00:09<01:52,  1.65it/s]  8%|▊         | 16/200 [00:09<01:35,  1.92it/s]  8%|▊         | 17/200 [00:09<01:23,  2.19it/s] 10%|▉         | 19/200 [00:09<00:51,  3.51it/s] 10%|█         | 20/200 [00:10<00:51,  3.49it/s] 11%|█         | 22/200 [00:10<00:37,  4.75it/s] 12%|█▏        | 23/200 [00:10<00:37,  4.75it/s] 12%|█▏        | 24/200 [00:10<00:33,  5.19it/s] 14%|█▎        | 27/200 [00:10<00:24,  7.12it/s] 14%|█▍        | 28/200 [00:11<00:24,  7.14it/s] 15%|█▌        | 30/200 [00:11<00:19,  8.82it/s] 16%|█▌        | 32/200 [00:11<00:20,  8.18it/s] 18%|█▊        | 35/200 [00:11<00:14, 11.29it/s] 19%|█▉        | 38/200 [00:11<00:14, 11.47it/s] 20%|██        | 40/200 [00:12<00:14, 11.29it/s] 22%|██▏       | 44/200 [00:12<00:09, 15.86it/s] 23%|██▎       | 46/200 [00:12<00:09, 15.68it/s] 24%|██▍       | 48/200 [00:12<00:10, 14.29it/s] 26%|██▌       | 52/200 [00:12<00:08, 16.56it/s] 28%|██▊       | 56/200 [00:12<00:08, 17.15it/s] 30%|███       | 61/200 [00:13<00:07, 19.85it/s] 33%|███▎      | 66/200 [00:13<00:06, 20.55it/s] 35%|███▌      | 70/200 [00:13<00:05, 22.29it/s] 36%|███▋      | 73/200 [00:13<00:05, 23.10it/s] 38%|███▊      | 76/200 [00:13<00:05, 21.23it/s] 40%|████      | 80/200 [00:13<00:05, 21.08it/s] 43%|████▎     | 86/200 [00:14<00:04, 27.67it/s] 45%|████▌     | 90/200 [00:14<00:04, 26.23it/s] 46%|████▋     | 93/200 [00:14<00:04, 24.05it/s] 48%|████▊     | 96/200 [00:14<00:04, 24.87it/s] 50%|█████     | 100/200 [00:14<00:03, 27.76it/s] 52%|█████▏    | 103/200 [00:14<00:05, 17.95it/s] 53%|█████▎    | 106/200 [00:15<00:04, 19.38it/s] 57%|█████▋    | 114/200 [00:15<00:03, 27.84it/s] 59%|█████▉    | 118/200 [00:15<00:03, 23.99it/s] 62%|██████▎   | 125/200 [00:15<00:02, 31.80it/s] 65%|██████▌   | 130/200 [00:15<00:02, 31.59it/s] 67%|██████▋   | 134/200 [00:15<00:02, 32.40it/s] 70%|███████   | 140/200 [00:15<00:01, 37.34it/s] 72%|███████▎  | 145/200 [00:16<00:01, 34.69it/s] 76%|███████▌  | 151/200 [00:16<00:01, 39.92it/s] 78%|███████▊  | 156/200 [00:16<00:01, 34.95it/s] 82%|████████▏ | 163/200 [00:16<00:01, 36.53it/s] 84%|████████▍ | 169/200 [00:16<00:00, 38.29it/s] 88%|████████▊ | 175/200 [00:16<00:00, 38.60it/s] 90%|█████████ | 180/200 [00:16<00:00, 38.90it/s] 94%|█████████▎| 187/200 [00:17<00:00, 45.51it/s] 97%|█████████▋| 194/200 [00:17<00:00, 42.76it/s]100%|█████████▉| 199/200 [00:25<00:00,  2.19it/s]100%|██████████| 200/200 [00:30<00:00,  6.60it/s]
+============ Serving Benchmark Result ============
+Successful requests:                     21        
+Benchmark duration (s):                  30.31     
+Total input tokens:                      21453     
+Total generated tokens:                  4511      
+Request throughput (req/s):              0.69      
+Output token throughput (tok/s):         148.83    
+Total Token throughput (tok/s):          856.65    
+---------------Time to First Token----------------
+Mean TTFT (ms):                          3270.04   
+Median TTFT (ms):                        2575.45   
+P99 TTFT (ms):                           6646.31   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          26.15     
+Median TPOT (ms):                        22.82     
+P99 TPOT (ms):                           90.58     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           26.73     
+Median ITL (ms):                         0.02      
+P99 ITL (ms):                            423.15    
+==================================================
+[16:12:36] ✅ random_c16_n200 OK
+
+================================================================
+[16:12:46] Phase=D_gateway | Dataset=random | Conc=32 | N=200
+================================================================
+INFO 05-11 01:12:54 [__init__.py:235] Automatically detected platform cuda.
+Traceback (most recent call last):
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 1290, in <module>
+Namespace(backend='openai-chat', base_url='https://api.gonkascan.com', host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', dataset_name='random', dataset_path=None, no_stream=False, max_concurrency=32, model='Qwen/Qwen3-235B-A22B-Instruct-2507-FP8', tokenizer='/models/Qwen3-235B-A22B-Instruct-2507-FP8', use_beam_search=False, num_prompts=200, logprobs=None, request_rate=inf, burstiness=1.0, seed=42, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=['phase=D_gateway', 'dataset=random', 'concurrency=32'], result_dir='/results', result_filename='random_c32_n200.json', ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, random_input_len=1024, random_output_len=256, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+    main(args)
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 799, in main
+    benchmark_result = asyncio.run(
+                       ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 282, in benchmark
+    raise ValueError(
+ValueError: Initial test run failed - Please make sure benchmark arguments are correctly specified. Error: Service Unavailable
+[16:12:58] ⚠️ Attempt 1 failed
+[16:12:58] Retry 2/3 — sleeping 30s first
+INFO 05-11 01:13:36 [__init__.py:235] Automatically detected platform cuda.
+Traceback (most recent call last):
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 1290, in <module>
+    main(args)
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 799, in main
+Namespace(backend='openai-chat', base_url='https://api.gonkascan.com', host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', dataset_name='random', dataset_path=None, no_stream=False, max_concurrency=32, model='Qwen/Qwen3-235B-A22B-Instruct-2507-FP8', tokenizer='/models/Qwen3-235B-A22B-Instruct-2507-FP8', use_beam_search=False, num_prompts=200, logprobs=None, request_rate=inf, burstiness=1.0, seed=42, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=['phase=D_gateway', 'dataset=random', 'concurrency=32'], result_dir='/results', result_filename='random_c32_n200.json', ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, random_input_len=1024, random_output_len=256, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+    benchmark_result = asyncio.run(
+                       ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 282, in benchmark
+    raise ValueError(
+ValueError: Initial test run failed - Please make sure benchmark arguments are correctly specified. Error: Service Unavailable
+[16:13:39] ⚠️ Attempt 2 failed
+[16:13:39] Retry 3/3 — sleeping 30s first
+INFO 05-11 01:14:17 [__init__.py:235] Automatically detected platform cuda.
+Traceback (most recent call last):
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 1290, in <module>
+    main(args)
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 799, in main
+Namespace(backend='openai-chat', base_url='https://api.gonkascan.com', host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', dataset_name='random', dataset_path=None, no_stream=False, max_concurrency=32, model='Qwen/Qwen3-235B-A22B-Instruct-2507-FP8', tokenizer='/models/Qwen3-235B-A22B-Instruct-2507-FP8', use_beam_search=False, num_prompts=200, logprobs=None, request_rate=inf, burstiness=1.0, seed=42, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=['phase=D_gateway', 'dataset=random', 'concurrency=32'], result_dir='/results', result_filename='random_c32_n200.json', ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, random_input_len=1024, random_output_len=256, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+    benchmark_result = asyncio.run(
+                       ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 282, in benchmark
+    raise ValueError(
+ValueError: Initial test run failed - Please make sure benchmark arguments are correctly specified. Error: Service Unavailable
+[16:14:21] ⚠️ Attempt 3 failed
+[16:14:21] ❌ FAILED after 3 retries: random_c32_n200
+
+================================================================
+[16:14:21] Phase=D_gateway | Dataset=random | Conc=64 | N=200
+================================================================
+INFO 05-11 01:14:29 [__init__.py:235] Automatically detected platform cuda.
+Traceback (most recent call last):
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 1290, in <module>
+Namespace(backend='openai-chat', base_url='https://api.gonkascan.com', host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', dataset_name='random', dataset_path=None, no_stream=False, max_concurrency=64, model='Qwen/Qwen3-235B-A22B-Instruct-2507-FP8', tokenizer='/models/Qwen3-235B-A22B-Instruct-2507-FP8', use_beam_search=False, num_prompts=200, logprobs=None, request_rate=inf, burstiness=1.0, seed=42, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=['phase=D_gateway', 'dataset=random', 'concurrency=64'], result_dir='/results', result_filename='random_c64_n200.json', ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, random_input_len=1024, random_output_len=256, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+    main(args)
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 799, in main
+    benchmark_result = asyncio.run(
+                       ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 282, in benchmark
+    raise ValueError(
+ValueError: Initial test run failed - Please make sure benchmark arguments are correctly specified. Error: Service Unavailable
+[16:14:32] ⚠️ Attempt 1 failed
+[16:14:32] Retry 2/3 — sleeping 30s first
+INFO 05-11 01:15:10 [__init__.py:235] Automatically detected platform cuda.
+Traceback (most recent call last):
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 1290, in <module>
+    main(args)
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 799, in main
+Namespace(backend='openai-chat', base_url='https://api.gonkascan.com', host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', dataset_name='random', dataset_path=None, no_stream=False, max_concurrency=64, model='Qwen/Qwen3-235B-A22B-Instruct-2507-FP8', tokenizer='/models/Qwen3-235B-A22B-Instruct-2507-FP8', use_beam_search=False, num_prompts=200, logprobs=None, request_rate=inf, burstiness=1.0, seed=42, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=['phase=D_gateway', 'dataset=random', 'concurrency=64'], result_dir='/results', result_filename='random_c64_n200.json', ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, random_input_len=1024, random_output_len=256, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+    benchmark_result = asyncio.run(
+                       ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 282, in benchmark
+    raise ValueError(
+ValueError: Initial test run failed - Please make sure benchmark arguments are correctly specified. Error: Service Unavailable
+[16:15:13] ⚠️ Attempt 2 failed
+[16:15:13] Retry 3/3 — sleeping 30s first
+INFO 05-11 01:15:51 [__init__.py:235] Automatically detected platform cuda.
+Traceback (most recent call last):
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 1290, in <module>
+    main(args)
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 799, in main
+Namespace(backend='openai-chat', base_url='https://api.gonkascan.com', host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', dataset_name='random', dataset_path=None, no_stream=False, max_concurrency=64, model='Qwen/Qwen3-235B-A22B-Instruct-2507-FP8', tokenizer='/models/Qwen3-235B-A22B-Instruct-2507-FP8', use_beam_search=False, num_prompts=200, logprobs=None, request_rate=inf, burstiness=1.0, seed=42, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=['phase=D_gateway', 'dataset=random', 'concurrency=64'], result_dir='/results', result_filename='random_c64_n200.json', ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, random_input_len=1024, random_output_len=256, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+    benchmark_result = asyncio.run(
+                       ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 282, in benchmark
+    raise ValueError(
+ValueError: Initial test run failed - Please make sure benchmark arguments are correctly specified. Error: Service Unavailable
+[16:15:55] ⚠️ Attempt 3 failed
+[16:15:55] ❌ FAILED after 3 retries: random_c64_n200
+
+================================================================
+[16:15:55] Phase=D_gateway | Dataset=sharegpt | Conc=1 | N=30
+================================================================
+INFO 05-11 01:16:03 [__init__.py:235] Automatically detected platform cuda.
+Namespace(backend='openai-chat', base_url='https://api.gonkascan.com', host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', dataset_name='sharegpt', dataset_path='/datasets/ShareGPT_V3_unfiltered_cleaned_split.json', no_stream=False, max_concurrency=1, model='Qwen/Qwen3-235B-A22B-Instruct-2507-FP8', tokenizer='/models/Qwen3-235B-A22B-Instruct-2507-FP8', use_beam_search=False, num_prompts=30, logprobs=None, request_rate=inf, burstiness=1.0, seed=42, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=['phase=D_gateway', 'dataset=sharegpt', 'concurrency=1'], result_dir='/results', result_filename='sharegpt_c1_n30.json', ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=256, random_input_len=1024, random_output_len=128, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+Traceback (most recent call last):
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 1290, in <module>
+    main(args)
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 799, in main
+    benchmark_result = asyncio.run(
+                       ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 282, in benchmark
+    raise ValueError(
+ValueError: Initial test run failed - Please make sure benchmark arguments are correctly specified. Error: Service Unavailable
+[16:16:08] ⚠️ Attempt 1 failed
+[16:16:08] Retry 2/3 — sleeping 30s first
+INFO 05-11 01:16:46 [__init__.py:235] Automatically detected platform cuda.
+Namespace(backend='openai-chat', base_url='https://api.gonkascan.com', host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', dataset_name='sharegpt', dataset_path='/datasets/ShareGPT_V3_unfiltered_cleaned_split.json', no_stream=False, max_concurrency=1, model='Qwen/Qwen3-235B-A22B-Instruct-2507-FP8', tokenizer='/models/Qwen3-235B-A22B-Instruct-2507-FP8', use_beam_search=False, num_prompts=30, logprobs=None, request_rate=inf, burstiness=1.0, seed=42, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=['phase=D_gateway', 'dataset=sharegpt', 'concurrency=1'], result_dir='/results', result_filename='sharegpt_c1_n30.json', ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=256, random_input_len=1024, random_output_len=128, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+Traceback (most recent call last):
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 1290, in <module>
+    main(args)
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 799, in main
+    benchmark_result = asyncio.run(
+                       ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 282, in benchmark
+    raise ValueError(
+ValueError: Initial test run failed - Please make sure benchmark arguments are correctly specified. Error: Service Unavailable
+[16:16:51] ⚠️ Attempt 2 failed
+[16:16:51] Retry 3/3 — sleeping 30s first
+INFO 05-11 01:17:29 [__init__.py:235] Automatically detected platform cuda.
+Traceback (most recent call last):
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 1290, in <module>
+    main(args)
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 799, in main
+Namespace(backend='openai-chat', base_url='https://api.gonkascan.com', host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', dataset_name='sharegpt', dataset_path='/datasets/ShareGPT_V3_unfiltered_cleaned_split.json', no_stream=False, max_concurrency=1, model='Qwen/Qwen3-235B-A22B-Instruct-2507-FP8', tokenizer='/models/Qwen3-235B-A22B-Instruct-2507-FP8', use_beam_search=False, num_prompts=30, logprobs=None, request_rate=inf, burstiness=1.0, seed=42, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=['phase=D_gateway', 'dataset=sharegpt', 'concurrency=1'], result_dir='/results', result_filename='sharegpt_c1_n30.json', ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=256, random_input_len=1024, random_output_len=128, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+    benchmark_result = asyncio.run(
+                       ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 282, in benchmark
+    raise ValueError(
+ValueError: Initial test run failed - Please make sure benchmark arguments are correctly specified. Error: Service Unavailable
+[16:17:34] ⚠️ Attempt 3 failed
+[16:17:34] ❌ FAILED after 3 retries: sharegpt_c1_n30
+
+================================================================
+[16:17:34] Phase=D_gateway | Dataset=sharegpt | Conc=4 | N=80
+================================================================
+INFO 05-11 01:17:42 [__init__.py:235] Automatically detected platform cuda.
+Namespace(backend='openai-chat', base_url='https://api.gonkascan.com', host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', dataset_name='sharegpt', dataset_path='/datasets/ShareGPT_V3_unfiltered_cleaned_split.json', no_stream=False, max_concurrency=4, model='Qwen/Qwen3-235B-A22B-Instruct-2507-FP8', tokenizer='/models/Qwen3-235B-A22B-Instruct-2507-FP8', use_beam_search=False, num_prompts=80, logprobs=None, request_rate=inf, burstiness=1.0, seed=42, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=['phase=D_gateway', 'dataset=sharegpt', 'concurrency=4'], result_dir='/results', result_filename='sharegpt_c4_n80.json', ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=256, random_input_len=1024, random_output_len=128, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+Traceback (most recent call last):
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 1290, in <module>
+    main(args)
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 799, in main
+    benchmark_result = asyncio.run(
+                       ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 282, in benchmark
+    raise ValueError(
+ValueError: Initial test run failed - Please make sure benchmark arguments are correctly specified. Error: Service Unavailable
+[16:17:48] ⚠️ Attempt 1 failed
+[16:17:48] Retry 2/3 — sleeping 30s first
+INFO 05-11 01:18:26 [__init__.py:235] Automatically detected platform cuda.
+Namespace(backend='openai-chat', base_url='https://api.gonkascan.com', host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', dataset_name='sharegpt', dataset_path='/datasets/ShareGPT_V3_unfiltered_cleaned_split.json', no_stream=False, max_concurrency=4, model='Qwen/Qwen3-235B-A22B-Instruct-2507-FP8', tokenizer='/models/Qwen3-235B-A22B-Instruct-2507-FP8', use_beam_search=False, num_prompts=80, logprobs=None, request_rate=inf, burstiness=1.0, seed=42, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=['phase=D_gateway', 'dataset=sharegpt', 'concurrency=4'], result_dir='/results', result_filename='sharegpt_c4_n80.json', ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=256, random_input_len=1024, random_output_len=128, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+Traceback (most recent call last):
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 1290, in <module>
+    main(args)
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 799, in main
+    benchmark_result = asyncio.run(
+                       ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 282, in benchmark
+    raise ValueError(
+ValueError: Initial test run failed - Please make sure benchmark arguments are correctly specified. Error: Service Unavailable
+[16:18:31] ⚠️ Attempt 2 failed
+[16:18:31] Retry 3/3 — sleeping 30s first
+INFO 05-11 01:19:09 [__init__.py:235] Automatically detected platform cuda.
+Namespace(backend='openai-chat', base_url='https://api.gonkascan.com', host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', dataset_name='sharegpt', dataset_path='/datasets/ShareGPT_V3_unfiltered_cleaned_split.json', no_stream=False, max_concurrency=4, model='Qwen/Qwen3-235B-A22B-Instruct-2507-FP8', tokenizer='/models/Qwen3-235B-A22B-Instruct-2507-FP8', use_beam_search=False, num_prompts=80, logprobs=None, request_rate=inf, burstiness=1.0, seed=42, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=['phase=D_gateway', 'dataset=sharegpt', 'concurrency=4'], result_dir='/results', result_filename='sharegpt_c4_n80.json', ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=256, random_input_len=1024, random_output_len=128, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+Traceback (most recent call last):
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 1290, in <module>
+    main(args)
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 799, in main
+    benchmark_result = asyncio.run(
+                       ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 282, in benchmark
+    raise ValueError(
+ValueError: Initial test run failed - Please make sure benchmark arguments are correctly specified. Error: Service Unavailable
+[16:19:14] ⚠️ Attempt 3 failed
+[16:19:14] ❌ FAILED after 3 retries: sharegpt_c4_n80
+
+================================================================
+[16:19:14] Phase=D_gateway | Dataset=sharegpt | Conc=16 | N=200
+================================================================
+INFO 05-11 01:19:22 [__init__.py:235] Automatically detected platform cuda.
+Namespace(backend='openai-chat', base_url='https://api.gonkascan.com', host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', dataset_name='sharegpt', dataset_path='/datasets/ShareGPT_V3_unfiltered_cleaned_split.json', no_stream=False, max_concurrency=16, model='Qwen/Qwen3-235B-A22B-Instruct-2507-FP8', tokenizer='/models/Qwen3-235B-A22B-Instruct-2507-FP8', use_beam_search=False, num_prompts=200, logprobs=None, request_rate=inf, burstiness=1.0, seed=42, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=['phase=D_gateway', 'dataset=sharegpt', 'concurrency=16'], result_dir='/results', result_filename='sharegpt_c16_n200.json', ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=256, random_input_len=1024, random_output_len=128, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+Traceback (most recent call last):
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 1290, in <module>
+    main(args)
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 799, in main
+    benchmark_result = asyncio.run(
+                       ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 282, in benchmark
+    raise ValueError(
+ValueError: Initial test run failed - Please make sure benchmark arguments are correctly specified. Error: Service Unavailable
+[16:19:27] ⚠️ Attempt 1 failed
+[16:19:27] Retry 2/3 — sleeping 30s first
+INFO 05-11 01:20:05 [__init__.py:235] Automatically detected platform cuda.
+Namespace(backend='openai-chat', base_url='https://api.gonkascan.com', host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', dataset_name='sharegpt', dataset_path='/datasets/ShareGPT_V3_unfiltered_cleaned_split.json', no_stream=False, max_concurrency=16, model='Qwen/Qwen3-235B-A22B-Instruct-2507-FP8', tokenizer='/models/Qwen3-235B-A22B-Instruct-2507-FP8', use_beam_search=False, num_prompts=200, logprobs=None, request_rate=inf, burstiness=1.0, seed=42, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=['phase=D_gateway', 'dataset=sharegpt', 'concurrency=16'], result_dir='/results', result_filename='sharegpt_c16_n200.json', ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=256, random_input_len=1024, random_output_len=128, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+Traceback (most recent call last):
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 1290, in <module>
+    main(args)
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 799, in main
+    benchmark_result = asyncio.run(
+                       ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 282, in benchmark
+    raise ValueError(
+ValueError: Initial test run failed - Please make sure benchmark arguments are correctly specified. Error: Service Unavailable
+[16:20:11] ⚠️ Attempt 2 failed
+[16:20:11] Retry 3/3 — sleeping 30s first
+INFO 05-11 01:20:49 [__init__.py:235] Automatically detected platform cuda.
+Traceback (most recent call last):
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 1290, in <module>
+    main(args)
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 799, in main
+Namespace(backend='openai-chat', base_url='https://api.gonkascan.com', host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', dataset_name='sharegpt', dataset_path='/datasets/ShareGPT_V3_unfiltered_cleaned_split.json', no_stream=False, max_concurrency=16, model='Qwen/Qwen3-235B-A22B-Instruct-2507-FP8', tokenizer='/models/Qwen3-235B-A22B-Instruct-2507-FP8', use_beam_search=False, num_prompts=200, logprobs=None, request_rate=inf, burstiness=1.0, seed=42, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=['phase=D_gateway', 'dataset=sharegpt', 'concurrency=16'], result_dir='/results', result_filename='sharegpt_c16_n200.json', ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=256, random_input_len=1024, random_output_len=128, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+    benchmark_result = asyncio.run(
+                       ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 282, in benchmark
+    raise ValueError(
+ValueError: Initial test run failed - Please make sure benchmark arguments are correctly specified. Error: Service Unavailable
+[16:20:54] ⚠️ Attempt 3 failed
+[16:20:54] ❌ FAILED after 3 retries: sharegpt_c16_n200
+
+================================================================
+[16:20:54] Phase=D_gateway | Dataset=sharegpt | Conc=32 | N=200
+================================================================
+INFO 05-11 01:21:02 [__init__.py:235] Automatically detected platform cuda.
+Traceback (most recent call last):
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 1290, in <module>
+Namespace(backend='openai-chat', base_url='https://api.gonkascan.com', host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', dataset_name='sharegpt', dataset_path='/datasets/ShareGPT_V3_unfiltered_cleaned_split.json', no_stream=False, max_concurrency=32, model='Qwen/Qwen3-235B-A22B-Instruct-2507-FP8', tokenizer='/models/Qwen3-235B-A22B-Instruct-2507-FP8', use_beam_search=False, num_prompts=200, logprobs=None, request_rate=inf, burstiness=1.0, seed=42, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=['phase=D_gateway', 'dataset=sharegpt', 'concurrency=32'], result_dir='/results', result_filename='sharegpt_c32_n200.json', ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=256, random_input_len=1024, random_output_len=128, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+    main(args)
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 799, in main
+    benchmark_result = asyncio.run(
+                       ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 282, in benchmark
+    raise ValueError(
+ValueError: Initial test run failed - Please make sure benchmark arguments are correctly specified. Error: Service Unavailable
+[16:21:07] ⚠️ Attempt 1 failed
+[16:21:07] Retry 2/3 — sleeping 30s first
+INFO 05-11 01:21:45 [__init__.py:235] Automatically detected platform cuda.
+Namespace(backend='openai-chat', base_url='https://api.gonkascan.com', host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', dataset_name='sharegpt', dataset_path='/datasets/ShareGPT_V3_unfiltered_cleaned_split.json', no_stream=False, max_concurrency=32, model='Qwen/Qwen3-235B-A22B-Instruct-2507-FP8', tokenizer='/models/Qwen3-235B-A22B-Instruct-2507-FP8', use_beam_search=False, num_prompts=200, logprobs=None, request_rate=inf, burstiness=1.0, seed=42, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=['phase=D_gateway', 'dataset=sharegpt', 'concurrency=32'], result_dir='/results', result_filename='sharegpt_c32_n200.json', ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=256, random_input_len=1024, random_output_len=128, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+Traceback (most recent call last):
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 1290, in <module>
+    main(args)
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 799, in main
+    benchmark_result = asyncio.run(
+                       ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 282, in benchmark
+    raise ValueError(
+ValueError: Initial test run failed - Please make sure benchmark arguments are correctly specified. Error: Service Unavailable
+[16:21:51] ⚠️ Attempt 2 failed
+[16:21:51] Retry 3/3 — sleeping 30s first
+INFO 05-11 01:22:29 [__init__.py:235] Automatically detected platform cuda.
+  0%|          | 0/200 [00:00<?, ?it/s]Namespace(backend='openai-chat', base_url='https://api.gonkascan.com', host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', dataset_name='sharegpt', dataset_path='/datasets/ShareGPT_V3_unfiltered_cleaned_split.json', no_stream=False, max_concurrency=32, model='Qwen/Qwen3-235B-A22B-Instruct-2507-FP8', tokenizer='/models/Qwen3-235B-A22B-Instruct-2507-FP8', use_beam_search=False, num_prompts=200, logprobs=None, request_rate=inf, burstiness=1.0, seed=42, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=['phase=D_gateway', 'dataset=sharegpt', 'concurrency=32'], result_dir='/results', result_filename='sharegpt_c32_n200.json', ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=256, random_input_len=1024, random_output_len=128, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+Initial test run completed. Starting main benchmark run...
+Traffic request rate: inf RPS.
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 32
+  0%|          | 1/200 [00:02<08:49,  2.66s/it]  7%|▋         | 14/200 [00:03<00:31,  5.99it/s]  8%|▊         | 16/200 [00:03<00:27,  6.79it/s] 14%|█▎        | 27/200 [00:03<00:13, 12.69it/s] 15%|█▌        | 30/200 [00:03<00:12, 13.10it/s] 20%|██        | 40/200 [00:03<00:08, 19.53it/s] 22%|██▏       | 43/200 [00:04<00:08, 18.65it/s] 23%|██▎       | 46/200 [00:04<00:07, 19.93it/s] 24%|██▍       | 49/200 [00:04<00:07, 20.30it/s] 26%|██▌       | 52/200 [00:04<00:06, 21.93it/s] 28%|██▊       | 55/200 [00:04<00:06, 23.41it/s] 34%|███▍      | 68/200 [00:04<00:02, 46.55it/s] 37%|███▋      | 74/200 [00:04<00:03, 41.52it/s] 40%|████      | 80/200 [00:05<00:03, 38.34it/s] 42%|████▎     | 85/200 [00:05<00:03, 37.72it/s] 49%|████▉     | 98/200 [00:05<00:01, 57.36it/s] 52%|█████▎    | 105/200 [00:05<00:01, 55.82it/s] 56%|█████▌    | 112/200 [00:05<00:01, 58.21it/s] 60%|██████    | 121/200 [00:05<00:01, 65.50it/s] 64%|██████▍   | 129/200 [00:05<00:01, 66.66it/s] 68%|██████▊   | 137/200 [00:05<00:01, 58.60it/s] 74%|███████▎  | 147/200 [00:06<00:00, 68.06it/s] 79%|███████▉  | 158/200 [00:06<00:00, 75.82it/s] 83%|████████▎ | 166/200 [00:06<00:00, 62.06it/s] 88%|████████▊ | 175/200 [00:06<00:00, 54.11it/s] 91%|█████████ | 182/200 [00:06<00:00, 48.65it/s] 97%|█████████▋| 194/200 [00:08<00:00, 17.66it/s]100%|█████████▉| 199/200 [00:08<00:00, 17.60it/s]100%|█████████▉| 199/200 [00:20<00:00, 17.60it/s]100%|██████████| 200/200 [00:34<00:00,  1.34s/it]100%|██████████| 200/200 [00:34<00:00,  5.88it/s]
+============ Serving Benchmark Result ============
+Successful requests:                     10        
+Benchmark duration (s):                  34.02     
+Total input tokens:                      1782      
+Total generated tokens:                  2560      
+Request throughput (req/s):              0.29      
+Output token throughput (tok/s):         75.25     
+Total Token throughput (tok/s):          127.64    
+---------------Time to First Token----------------
+Mean TTFT (ms):                          2593.72   
+Median TTFT (ms):                        2377.51   
+P99 TTFT (ms):                           4746.71   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          28.82     
+Median TPOT (ms):                        23.11     
+P99 TPOT (ms):                           105.73    
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           28.71     
+Median ITL (ms):                         0.02      
+P99 ITL (ms):                            439.46    
+==================================================
+[16:23:13] ✅ sharegpt_c32_n200 OK
+
+================================================================
+[16:23:23] Phase=D_gateway | Dataset=sharegpt | Conc=64 | N=200
+================================================================
+INFO 05-11 01:23:31 [__init__.py:235] Automatically detected platform cuda.
+Traceback (most recent call last):
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 1290, in <module>
+Namespace(backend='openai-chat', base_url='https://api.gonkascan.com', host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', dataset_name='sharegpt', dataset_path='/datasets/ShareGPT_V3_unfiltered_cleaned_split.json', no_stream=False, max_concurrency=64, model='Qwen/Qwen3-235B-A22B-Instruct-2507-FP8', tokenizer='/models/Qwen3-235B-A22B-Instruct-2507-FP8', use_beam_search=False, num_prompts=200, logprobs=None, request_rate=inf, burstiness=1.0, seed=42, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=['phase=D_gateway', 'dataset=sharegpt', 'concurrency=64'], result_dir='/results', result_filename='sharegpt_c64_n200.json', ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=256, random_input_len=1024, random_output_len=128, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+    main(args)
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 799, in main
+    benchmark_result = asyncio.run(
+                       ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 282, in benchmark
+    raise ValueError(
+ValueError: Initial test run failed - Please make sure benchmark arguments are correctly specified. Error: Service Unavailable
+[16:23:37] ⚠️ Attempt 1 failed
+[16:23:37] Retry 2/3 — sleeping 30s first
+INFO 05-11 01:24:14 [__init__.py:235] Automatically detected platform cuda.
+Traceback (most recent call last):
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 1290, in <module>
+    main(args)
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 799, in main
+Namespace(backend='openai-chat', base_url='https://api.gonkascan.com', host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', dataset_name='sharegpt', dataset_path='/datasets/ShareGPT_V3_unfiltered_cleaned_split.json', no_stream=False, max_concurrency=64, model='Qwen/Qwen3-235B-A22B-Instruct-2507-FP8', tokenizer='/models/Qwen3-235B-A22B-Instruct-2507-FP8', use_beam_search=False, num_prompts=200, logprobs=None, request_rate=inf, burstiness=1.0, seed=42, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=['phase=D_gateway', 'dataset=sharegpt', 'concurrency=64'], result_dir='/results', result_filename='sharegpt_c64_n200.json', ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=256, random_input_len=1024, random_output_len=128, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+    benchmark_result = asyncio.run(
+                       ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 282, in benchmark
+    raise ValueError(
+ValueError: Initial test run failed - Please make sure benchmark arguments are correctly specified. Error: Service Unavailable
+[16:24:20] ⚠️ Attempt 2 failed
+[16:24:20] Retry 3/3 — sleeping 30s first
+INFO 05-11 01:24:58 [__init__.py:235] Automatically detected platform cuda.
+Namespace(backend='openai-chat', base_url='https://api.gonkascan.com', host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', dataset_name='sharegpt', dataset_path='/datasets/ShareGPT_V3_unfiltered_cleaned_split.json', no_stream=False, max_concurrency=64, model='Qwen/Qwen3-235B-A22B-Instruct-2507-FP8', tokenizer='/models/Qwen3-235B-A22B-Instruct-2507-FP8', use_beam_search=False, num_prompts=200, logprobs=None, request_rate=inf, burstiness=1.0, seed=42, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=['phase=D_gateway', 'dataset=sharegpt', 'concurrency=64'], result_dir='/results', result_filename='sharegpt_c64_n200.json', ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=256, random_input_len=1024, random_output_len=128, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+Traceback (most recent call last):
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 1290, in <module>
+    main(args)
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 799, in main
+    benchmark_result = asyncio.run(
+                       ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/vllm-workspace/benchmarks/benchmark_serving.py", line 282, in benchmark
+    raise ValueError(
+ValueError: Initial test run failed - Please make sure benchmark arguments are correctly specified. Error: Service Unavailable
+[16:25:03] ⚠️ Attempt 3 failed
+[16:25:03] ❌ FAILED after 3 retries: sharegpt_c64_n200
+
+================================================================
+[16:25:03] Phase C v2 DONE
+================================================================
+total 1736
+drwxrwxr-x 2 ps   ps     4096 May 11 16:23 .
+drwxrwxr-x 7 ps   ps     4096 May 11 15:50 ..
+-rw-r--r-- 1 root root 517553 May 11 15:55 phaseD_mini_smoke_random_c4.json
+-rw-r--r-- 1 root root 144167 May 11 16:12 random_c16_n200.json
+-rw-r--r-- 1 root root 338735 May 11 16:05 random_c1_n30.json
+-rw-r--r-- 1 root root 679748 May 11 16:11 random_c4_n80.json
+-rw-r--r-- 1 root root  81501 May 11 16:23 sharegpt_c32_n200.json
+
+⚠️ Failed runs after 3 retries:
+  - random_c32_n200
+  - random_c64_n200
+  - sharegpt_c1_n30
+  - sharegpt_c4_n80
+  - sharegpt_c16_n200
+  - sharegpt_c64_n200

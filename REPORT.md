@@ -152,3 +152,116 @@ Aggregate results:
 Total wall-clock for the matrix run: ~85 minutes including retries, on a rate-limited gateway.
 
 Raw JSON results in results/phaseC-gateway/. Per-run client logs in logs/C_gateway/.
+
+---
+
+# Addendum — Phase D: After ops rate-limit improvements (2026-05-11)
+
+## Background
+
+Following Phase C v2's findings (especially Finding 3: TLS-layer rate limiting), the gateway operations team made adjustments. We re-ran the benchmark to verify what improved.
+
+## Methodology
+
+- Same benchmark tool (vLLM v0.10.0 benchmark_serving.py), same patched client, same concurrency grid (1, 4, 16, 32, 64), same datasets (random, sharegpt), same seed (42)
+- New API key issued by ops after rate-limit reconfiguration
+- Same machine, same time-of-day window, same backend (api.gonkascan.com)
+
+## Results
+
+dataset    conc    n   ok  success%  out_tps  ttft_med  ttft_p99  tpot_med*
+random        1   30   29      97%    35.6     1996     ----      23.8
+random        4   80   80     100%    70.0     2273     ----      22.9
+sharegpt      1   30   30     100%    36.1     1984     2576      23.1
+sharegpt      4   80   79      99%   137.7     1994     3339      23.2
+random       16  200   21      10%   148.8     2575     ----      22.8  (rate-limit cut)
+sharegpt     32  200   10       5%    75.3     2378     ----      23.1  (rate-limit cut)
+random       32  200    -       -       -        -         -         -    (full failure, HTTP 503)
+random       64  200    -       -       -        -         -         -    (full failure, HTTP 503)
+sharegpt     16  200    -       -       -        -         -         -    (full failure, HTTP 503)
+sharegpt     64  200    -       -       -        -         -         -    (full failure, HTTP 503)
+
+* tpot_med still distorted by proxy SSE batching; see Phase C Finding 5
+"rate-limit cut" = run started but cumulative quota window cut off most requests partway through (only 5-10% completed)
+"full failure" = initial test run returned HTTP 503 Service Unavailable, all 3 retry attempts failed
+
+## Comparison — Phase C v2 vs Phase D (matched concurrency points)
+
+run            metric         C_v2        D         change
+random  c=1   out_tps         18.9      35.6      1.88x faster
+random  c=1   ttft_med       6681      1996      3.3x faster
+random  c=4   out_tps         41.5      70.0      1.69x faster
+random  c=4   ttft_med      17185      2273      7.6x faster
+sharegpt c=1  out_tps         21.8      36.1      1.66x faster
+sharegpt c=1  ttft_med      23387      1984      11.8x faster
+sharegpt c=4  out_tps         71.6     137.7      1.92x faster
+sharegpt c=4  ttft_med      31460      1994      15.8x faster
+
+## Phase D Findings
+
+### Finding D-1: Error class moved from TLS-reset to HTTP 503 — partial fix to Finding C-3
+
+Phase C v2 reported that rate limiting was enforced by resetting the TLS handshake. After ops adjustments, the rate-limit signal is now an HTTP 503 Service Unavailable response. This is a partial fix:
+
+- BEFORE (Phase C v2): client sees `aiohttp.ClientConnectorError` caused by `ConnectionResetError` during SSL handshake. No HTTP status code. Indistinguishable from network outage.
+- AFTER (Phase D): client sees HTTP 503 with a status code. Distinguishable from network outage. Standard HTTP-aware retry libraries can now classify the error.
+
+Still missing:
+- No HTTP 429 (the standard "rate limited" code) — using 503 implies "server overloaded" rather than "client throttled", which has different retry semantics
+- No `Retry-After` header — clients still cannot know when to retry
+- No `X-RateLimit-*` headers — clients still cannot self-throttle preventatively
+
+### Finding D-2: Low-concurrency end-user experience dramatically improved
+
+At single-request and c=4 concurrency, TTFT median dropped 3-16x across both datasets (e.g., sharegpt c=4: 31.5s -> 2.0s). Output throughput roughly doubled at every measured low-concurrency point. Success rates at c=1 and c=4 went from 93-98% to 97-100%.
+
+This indicates the rate limit changes did not just gate requests — they also reduced internal queueing for requests that pass through. This is a clear win for typical interactive end-user traffic.
+
+### Finding D-3: Cumulative quota window now prevents single-key matrix benchmarks
+
+In Phase C v2, matrix runs at all 5 concurrency levels could complete (with varying success rates). In Phase D, after roughly 200 successful requests, the gateway begins returning HTTP 503 on any subsequent run and continues for several minutes. The pattern is consistent with a sliding-window rate limit (per-key, ~200 requests per ~5-15 minute window, exact parameters undocumented).
+
+Practical impact:
+- Improves: multi-tenant fairness — no single user can monopolize the backend for an extended period
+- Breaks: single-key load testing — matrix benchmarks at c >= 16 with N=200 cannot complete in a single window
+- Workaround: tested clients must throttle, or split into multiple smaller windows with cool-down between
+
+In our retry, two of the original 200-prompt runs cut off after only 10-21 successful prompts (recorded in `*_PARTIAL_*.json` files for transparency). Four more runs failed entirely on the initial-test probe and never produced any data.
+
+### Finding D-4: TTFT P99 is now bounded; was unbounded in Phase C v2
+
+Phase C v2 had TTFT P99 in the 70-130 second range due to deep request queueing inside the gateway. Phase D's clean low-concurrency runs have TTFT P99 of 2.5-3.3 seconds — roughly 30x tighter. This suggests the gateway now drops requests sooner (via HTTP 503) rather than letting them sit in a long queue.
+
+## Updated asks for the gateway operations team
+
+| Original ask | Status after Phase D |
+|---|---|
+| 1. Replace TLS-reset rate limiting with HTTP 429 + Retry-After | Partially addressed: now returns HTTP 503 (still not 429, still no Retry-After) |
+| 2. Investigate non-monotonic failure pattern | Different pattern now — cumulative-window quota. Trade-off explained but not documented |
+| 3. Surface rate-limit hints via X-RateLimit-* headers | Not addressed: still no rate-limit metadata in response headers |
+
+Three new asks based on Phase D:
+
+### Ask 4 (refinement of Ask 1): Change HTTP 503 to HTTP 429 for rate-limit responses
+
+HTTP 503 means "server is unable to handle the request" — implies a server problem. HTTP 429 specifically means "client should slow down" — implies a client policy violation. They have different recommended client behaviors:
+- 503: retry the same request with backoff
+- 429: client must throttle future requests, not just this one
+
+OpenAI and Anthropic both use 429 for rate limits. Aligning with this convention lets clients reuse existing SDK logic.
+
+### Ask 5: Add a `Retry-After` header to the 503 response
+
+Even keeping 503, adding `Retry-After: <seconds>` gives clients a concrete recovery time. Standard HTTP retry libraries already honor this header.
+
+### Ask 6: Document the rate limit parameters in API docs
+
+Phase D's quota appears to be roughly 200 requests per ~5-15 minute sliding window per API key, but this is inferred from observation. Documenting the actual numbers (and giving clients `X-RateLimit-Limit` / `-Remaining` / `-Reset` headers) lets clients build correctly without trial-and-error.
+
+## Reproduction (Phase D)
+
+Same scripts as Phase C v2 (`scripts/run_matrix_gateway_v2.sh` with PHASE=D_gateway). The matrix runner accepts any phase name.
+
+For the partial retry of just-failed runs at lower concurrency: see `scripts/retry_phaseD_failed.sh` (template that takes 60-second pauses between runs and stops after 2 consecutive failures).
+
+Raw JSON results in `results/phaseD-gateway/`. Files suffixed `_PARTIAL_NNpct.json` indicate runs that started but were cut by the cumulative quota; the headline success metrics in those files are NOT representative of API performance.

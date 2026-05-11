@@ -1,0 +1,29 @@
+INFO 05-11 01:00:15 [__init__.py:235] Automatically detected platform cuda.
+  0%|          | 0/30 [00:00<?, ?it/s]Namespace(backend='openai-chat', base_url='https://api.gonkascan.com', host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', dataset_name='random', dataset_path=None, no_stream=False, max_concurrency=1, model='Qwen/Qwen3-235B-A22B-Instruct-2507-FP8', tokenizer='/models/Qwen3-235B-A22B-Instruct-2507-FP8', use_beam_search=False, num_prompts=30, logprobs=None, request_rate=inf, burstiness=1.0, seed=42, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=['phase=D_gateway', 'dataset=random', 'concurrency=1'], result_dir='/results', result_filename='random_c1_n30.json', ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, random_input_len=1024, random_output_len=256, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+Initial test run completed. Starting main benchmark run...
+Traffic request rate: inf RPS.
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 1
+  3%|▎         | 1/30 [00:08<04:04,  8.43s/it]  7%|▋         | 2/30 [00:12<02:38,  5.65s/it] 10%|█         | 3/30 [00:23<03:41,  8.21s/it] 13%|█▎        | 4/30 [00:45<05:53, 13.58s/it] 17%|█▋        | 5/30 [00:48<04:05,  9.82s/it] 20%|██        | 6/30 [00:55<03:35,  8.97s/it] 23%|██▎       | 7/30 [01:06<03:37,  9.47s/it] 27%|██▋       | 8/30 [01:09<02:48,  7.65s/it] 30%|███       | 9/30 [01:18<02:45,  7.89s/it] 33%|███▎      | 10/30 [01:26<02:37,  7.87s/it] 37%|███▋      | 11/30 [01:35<02:38,  8.32s/it] 40%|████      | 12/30 [01:50<03:07, 10.40s/it] 43%|████▎     | 13/30 [01:56<02:35,  9.15s/it] 47%|████▋     | 14/30 [02:07<02:34,  9.66s/it] 50%|█████     | 15/30 [02:13<02:07,  8.52s/it] 53%|█████▎    | 16/30 [02:30<02:35, 11.12s/it] 57%|█████▋    | 17/30 [02:35<01:58,  9.13s/it] 60%|██████    | 18/30 [02:43<01:44,  8.70s/it] 63%|██████▎   | 19/30 [02:54<01:45,  9.59s/it] 67%|██████▋   | 20/30 [03:06<01:43, 10.37s/it] 70%|███████   | 21/30 [03:38<02:30, 16.71s/it] 73%|███████▎  | 22/30 [04:08<02:44, 20.59s/it] 77%|███████▋  | 23/30 [04:13<01:51, 15.99s/it] 80%|████████  | 24/30 [04:13<01:08, 11.35s/it] 83%|████████▎ | 25/30 [04:20<00:50, 10.07s/it] 87%|████████▋ | 26/30 [04:30<00:39,  9.87s/it] 90%|█████████ | 27/30 [04:47<00:36, 12.20s/it] 93%|█████████▎| 28/30 [04:52<00:19,  9.78s/it] 97%|█████████▋| 29/30 [05:11<00:12, 12.54s/it]100%|██████████| 30/30 [05:18<00:00, 10.95s/it]100%|██████████| 30/30 [05:18<00:00, 10.61s/it]
+============ Serving Benchmark Result ============
+Successful requests:                     29        
+Benchmark duration (s):                  318.26    
+Total input tokens:                      29646     
+Total generated tokens:                  11317     
+Request throughput (req/s):              0.09      
+Output token throughput (tok/s):         35.56     
+Total Token throughput (tok/s):          128.71    
+---------------Time to First Token----------------
+Mean TTFT (ms):                          2061.35   
+Median TTFT (ms):                        1995.32   
+P99 TTFT (ms):                           2573.44   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          23.59     
+Median TPOT (ms):                        23.79     
+P99 TPOT (ms):                           69.04     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           22.76     
+Median ITL (ms):                         0.03      
+P99 ITL (ms):                            298.72    
+==================================================

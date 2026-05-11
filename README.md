@@ -56,3 +56,19 @@ The gateway rejects multimodal-array form of `messages.content` (returns HTTP 42
 vLLM benchmark_serving.py from `vllm/vllm-openai:v0.10.0` Docker image, against the OpenAI-compatible `/v1/chat/completions` endpoint.
 
 Backend stack observed in response headers: Cloudflare (cf-ray) → Caddy (via 1.1) → upstream LLM serving cluster.
+
+---
+
+## Phase D Update (2026-05-11): After ops rate-limit improvements
+
+After Phase C feedback, the gateway operations team adjusted rate limiting. Re-running the benchmark showed dramatic improvements at low concurrency and a different (mostly improved, partly worse) failure mode at high concurrency.
+
+**Highlights:**
+- TTFT median **3-16x faster** at low concurrency (e.g., sharegpt c=4: 31.5s -> 2.0s)
+- Output throughput **roughly doubled** at every measured low-concurrency point
+- Error mode changed from TLS-handshake reset to **HTTP 503** (partial fix to Finding C-3)
+- New trade-off: cumulative per-key quota window now prevents single-key matrix benchmarks at c >= 16
+
+See [REPORT.md](REPORT.md) "Addendum — Phase D" section for full data, updated findings, and 6 asks (3 still open from C, 3 new from D).
+
+**Phase D data:** [results/phaseD-gateway/](results/phaseD-gateway/) (5 clean runs + 2 partial + 4 absent runs documented in REPORT)
