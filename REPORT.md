@@ -199,16 +199,28 @@ sharegpt c=4  ttft_med      31460      1994      15.8x faster
 
 ## Phase D Findings
 
-### Finding D-1: Error class moved from TLS-reset to HTTP 503 — partial fix to Finding C-3
+### Finding D-1: Error class moved from TLS-reset to mix of HTTP 503 + HTTP 429 — bigger fix than initially observed
 
-Phase C v2 reported that rate limiting was enforced by resetting the TLS handshake. After ops adjustments, the rate-limit signal is now an HTTP 503 Service Unavailable response. This is a partial fix:
+Phase C v2 reported that rate limiting was enforced by resetting the TLS handshake. After ops adjustments, the rate-limit signal is now an HTTP response with a real status code.
 
-- BEFORE (Phase C v2): client sees `aiohttp.ClientConnectorError` caused by `ConnectionResetError` during SSL handshake. No HTTP status code. Indistinguishable from network outage.
-- AFTER (Phase D): client sees HTTP 503 with a status code. Distinguishable from network outage. Standard HTTP-aware retry libraries can now classify the error.
+Initial inspection suggested all failures were HTTP 503, but a closer look at the per-request errors stored inside partial runs revealed a more nuanced picture — two failure paths return different status codes:
+
+| Failure path | HTTP 503 | HTTP 429 |
+|---|---|---|
+| Initial-probe failure (script-aborting) | 100% (20 / 20) | 0% |
+| Mid-run per-request failure (random c=16, 179 errors) | 60% (107) | 40% (72) |
+| Mid-run per-request failure (sharegpt c=32, 190 errors) | 53% (100) | 47% (90) |
+
+So the rate limiter does return HTTP 429 "Too Many Requests" for ~44% of mid-run failures — but is mixed with HTTP 503 "Service Unavailable" for the rest. The initial-probe path is 100% 503.
+
+Progression across rounds:
+
+- Phase C v2 (before): `aiohttp.ClientConnectorError` / `ConnectionResetError` during SSL handshake. No HTTP code at all.
+- Phase D (after): Mix of HTTP 503 and HTTP 429, depending on failure path. Standard HTTP-aware retry libraries can now classify the error.
 
 Still missing:
-- No HTTP 429 (the standard "rate limited" code) — using 503 implies "server overloaded" rather than "client throttled", which has different retry semantics
-- No `Retry-After` header — clients still cannot know when to retry
+- HTTP 429 vs 503 inconsistency — clients cannot rely on either code alone, and the semantics are different (429 = client should throttle; 503 = server problem, retry the same request)
+- No `Retry-After` header on either response
 - No `X-RateLimit-*` headers — clients still cannot self-throttle preventatively
 
 ### Finding D-2: Low-concurrency end-user experience dramatically improved
@@ -236,19 +248,21 @@ Phase C v2 had TTFT P99 in the 70-130 second range due to deep request queueing 
 
 | Original ask | Status after Phase D |
 |---|---|
-| 1. Replace TLS-reset rate limiting with HTTP 429 + Retry-After | Partially addressed: now returns HTTP 503 (still not 429, still no Retry-After) |
+| 1. Replace TLS-reset rate limiting with HTTP 429 + Retry-After | Partially addressed: rate limiter returns 429 for ~44% of mid-run failures, but mixed with 503 for the rest. No Retry-After header. |
 | 2. Investigate non-monotonic failure pattern | Different pattern now — cumulative-window quota. Trade-off explained but not documented |
 | 3. Surface rate-limit hints via X-RateLimit-* headers | Not addressed: still no rate-limit metadata in response headers |
 
 Three new asks based on Phase D:
 
-### Ask 4 (refinement of Ask 1): Change HTTP 503 to HTTP 429 for rate-limit responses
+### Ask 4 (refinement of Ask 1): Make rate-limit responses consistently HTTP 429
 
-HTTP 503 means "server is unable to handle the request" — implies a server problem. HTTP 429 specifically means "client should slow down" — implies a client policy violation. They have different recommended client behaviors:
-- 503: retry the same request with backoff
-- 429: client must throttle future requests, not just this one
+Currently rate-limit failures return a mix: HTTP 429 for ~44% of mid-run per-request errors, HTTP 503 for the other ~56%, and HTTP 503 for 100% of initial-probe failures. This inconsistency means clients cannot rely on either code:
 
-OpenAI and Anthropic both use 429 for rate limits. Aligning with this convention lets clients reuse existing SDK logic.
+- 429 and 503 have different recommended client behaviors (429 = throttle future requests; 503 = retry this request with backoff)
+- The semantic split between "rate limited" and "server error" gets lost
+- Some retry libraries will retry on 503 but not 429, or vice versa, leading to inconsistent client behavior
+
+The likely cause is a proxy/load-balancer layer (Caddy or Cloudflare) sometimes converting 429 to 503 when the limiter is itself under load. Pinning this down and emitting 429 consistently (per RFC 6585) would let clients reuse existing SDK logic — OpenAI and Anthropic both use 429.
 
 ### Ask 5: Add a `Retry-After` header to the 503 response
 
