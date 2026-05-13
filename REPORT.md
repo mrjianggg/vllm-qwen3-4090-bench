@@ -279,3 +279,154 @@ Same scripts as Phase C v2 (`scripts/run_matrix_gateway_v2.sh` with PHASE=D_gate
 For the partial retry of just-failed runs at lower concurrency: see `scripts/retry_phaseD_failed.sh` (template that takes 60-second pauses between runs and stops after 2 consecutive failures).
 
 Raw JSON results in `results/phaseD-gateway/`. Files suffixed `_PARTIAL_NNpct.json` indicate runs that started but were cut by the cumulative quota; the headline success metrics in those files are NOT representative of API performance.
+
+---
+
+# Addendum — Phase E: After connection-reuse fix + node4 nginx 503 fix (2026-05-13)
+
+## Background
+
+Following Phase D, ops provided two improvements:
+1. Fixed a 503 nginx rate limit on node4.gonka.ai
+2. Pointed out that the benchmark client was opening a fresh TCP/TLS connection per request — no connection pooling
+
+Both addressed before Phase E.
+
+## Methodology change
+
+The client (vLLM's `benchmark_serving.py` via `backend_request_func.py`) by default does:
+
+    async with aiohttp.ClientSession(trust_env=True, timeout=...) as session:
+        ...
+
+…inside each request handler, creating a fresh session (and thus fresh TCP+TLS connection) per call.
+
+Patch applied: module-level shared `aiohttp.TCPConnector` (limit=512, keepalive_timeout=60, force_close=False) injected into all 6 backend request handlers (`openai`, `openai-chat`, `tgi`, etc.) with `connector_owner=False` so the connector persists across sessions. See `scripts/patched/backend_request_func.py`.
+
+This is a generally-useful upstream patch — any test against an API that uses connection-level rate limiting or counts new TLS handshakes will benefit.
+
+## Results
+
+dataset    conc    n   ok  success%  out_tps  ttft_med  ttft_p99
+random        1   30   30     100%    32.5     1948     -
+random        4   80   80     100%   128.7     1899     -
+sharegpt      1   30   30     100%    35.6     1800     2507
+sharegpt      4   80   80     100%   137.3     1804     2353
+mini (c=4)   50   50  100%   135.4     1919     2514     (warm-up, kept for D vs E comparison)
+
+random       16  200   56      28%   109.5     3604      -    (rate-limit cut)
+random       32  200   11       6%   256.3     2429      -    (rate-limit cut)
+sharegpt     64  200   10       5%   296.8     2211      -    (rate-limit cut)
+
+random       64  200    -       -       -        -       -    (full failure, HTTP 503 on initial probe)
+sharegpt     16  200    -       -       -        -       -    (full failure)
+sharegpt     32  200    -       -       -        -       -    (full failure)
+
+## Comparison — Phase D vs Phase E (matched concurrency points)
+
+run               metric          D         E         change
+random  c=1       out_tps        35.6      32.5      ~flat (low concurrency was already saturated by single-stream decode rate)
+random  c=1       ttft_med       1996      1948      ~flat
+random  c=4       out_tps        70.0     128.7      1.84x faster
+random  c=4       ttft_med       2273      1899      1.20x faster
+sharegpt c=1      out_tps        36.1      35.6      ~flat
+sharegpt c=1      ttft_med       1984      1800      1.10x faster
+sharegpt c=4      out_tps       137.7     137.3      ~flat (already saturated D side)
+sharegpt c=4      ttft_med       1994      1804      1.11x faster
+mini    c=4       out_tps        63.5     135.4      2.13x faster
+mini    c=4       ttft_med      10128      1919      5.28x faster
+mini    c=4       ttft_p99      73056      2514      29x tighter
+mini    c=4       success       47/50     50/50     100% completion
+
+The mini-smoke comparison (same params in both rounds, same time-of-day window) is the cleanest before/after of the connection-reuse change: it captures the entry condition where TLS handshake overhead dominates per-request cost, and shows ~2x throughput / 5x faster TTFT / 29x tighter P99 once connections are pooled.
+
+The matrix c=4 random run shows a smaller but still significant gain (1.84x throughput, 1.20x faster TTFT). Differences from the mini gain are explained by request-time mix and small-N noise.
+
+## Phase E Findings
+
+### Finding E-1: Client-side connection pooling delivers ~2x throughput and 5-30x lower TTFT
+
+The default vLLM benchmark_serving.py opens a new TCP+TLS connection per request. On https endpoints with rate limiting, this hurts twice: (1) per-request TLS handshake adds ~100-300ms RTT, and (2) some rate limiters track new-connection rate alongside request rate, so non-pooled clients amplify their footprint.
+
+Patching the client to share a single TCPConnector across all sessions removed both effects:
+
+- mini-smoke (50 prompts c=4): 63.5 -> 135.4 tok/s (2.13x), TTFT median 10128 -> 1919 ms (5.3x), TTFT P99 73056 -> 2514 ms (29x), success 47/50 -> 50/50.
+- matrix random c=4: 70.0 -> 128.7 tok/s (1.84x).
+
+Recommendation for anyone benchmarking remote LLM APIs: do NOT use benchmark_serving.py out of the box against a https endpoint. Patch the connector first. (Filing this upstream to vllm is on our list.)
+
+### Finding E-2: Rate-limit error mix shifted from 503-dominant to 429-dominant
+
+After ops' node4 nginx 503 fix, per-request errors at high concurrency now show:
+
+- random c=32 (partial, 189 errors): 503 = 70 (37%) | 429 = 92 (49%) | other = 27 (14%)
+- sharegpt c=64 (partial, 190 errors): 503 = 16 (8%) | 429 = 97 (51%) | other = 77 (41%)
+
+Compare to Phase D, where the mix was roughly 56% / 44% in favor of 503. In Phase E, 429 has become the majority. This is the expected behavior: the rate limiter emits 429, only Caddy/nginx fronting layers occasionally surface 503.
+
+Finding C-3 / D-1 (asks 1, 4) are now more closely fulfilled but not yet uniform.
+
+### Finding E-3: New failure mode at c=16 — connection reset on long-lived keep-alive connections
+
+With per-request connections (Phase D), rate-limit failures present as fresh-connection rejections or HTTP-layer 503/429.
+
+With pooled connections (Phase E), at c=16 random we observed a new pattern:
+
+- 135 of 144 errors were `ConnectionResetError` on the kept-alive connections
+- Only 9 surfaced as HTTP 503
+- 0 were 429
+
+Interpretation: when the rate limiter trips, the server appears to actively close the kept-alive TCP connection rather than emit a 429 response on that connection. This forces the client to reconnect, where it then hits the rate-limit response. It is a server-side connection-management choice that affects pooled clients differently than non-pooled ones.
+
+Not a regression per se — but worth knowing if you instrument for retry behavior, since `ConnectionResetError` looks like a network issue, not a throttle.
+
+### Finding E-4: Cumulative quota window remains the binding constraint at c >= 16
+
+Even with connection reuse and the nginx 503 fix, the per-key sliding-window quota (estimated ~200 successful requests per ~5-15 minute window) still cuts off runs at c >= 16 with N=200. Three of our matrix runs completed only 5-28% of their target prompts before the quota kicked in; four more failed entirely on the initial-test probe.
+
+For matrix-style benchmarks at higher concurrency to complete, the gateway team would need to either: (a) raise the per-key quota for benchmark accounts, (b) issue a sliding key rotation, or (c) document an "increased burst" pattern (e.g., 2000 requests / hour) so clients can pace themselves.
+
+## Updated asks for the gateway operations team
+
+| Original ask | Status after Phase D | Status after Phase E |
+|---|---|---|
+| 1. Replace TLS-reset with HTTP 429 + Retry-After | Partial: TLS reset gone; mix of 503/429 | Mostly addressed: 429 now dominant at high concurrency. Mix on lower paths. Retry-After still missing. |
+| 2. Investigate non-monotonic failure pattern | Different shape; cumulative-window quota | Same — quota window still constrains at c>=16. Open. |
+| 3. Add X-RateLimit-* hints | Not addressed | Not addressed. Open. |
+| 4. Make 429 vs 503 consistent | New finding from D | Improved but still mixed. Open. |
+| 5. Add Retry-After to throttle responses | New finding from D | Not addressed. Open. |
+| 6. Document the rate limit parameters | New finding from D | Not addressed. Open. Critical for clients planning load patterns. |
+
+Three new asks emerged in Phase E:
+
+### Ask 7: Avoid connection-reset on kept-alive connections; prefer HTTP 429
+
+When a request from a pooled connection hits the limit, returning HTTP 429 on the existing connection is friendlier to long-lived clients than closing the connection. The current behavior (server closes the connection, forcing client to reconnect) penalizes well-behaved clients that pool connections.
+
+### Ask 8: Raise per-key quota for benchmark testing accounts
+
+Current quota (~200 req / 5-15 min) is below what's needed for matrix benchmarks at c >= 16 with N=200. Either a benchmark-tier key with relaxed quota, or a documented bypass path for measured load testing, would let us produce data at the concurrency levels the production system is actually designed for.
+
+### Ask 9: Update upstream vllm benchmark_serving.py with connection pooling
+
+Independent of gonkascan: this affects anyone benchmarking remote LLM APIs with this tool. Plan to file a PR on vllm upstream so future users don't measure their own client-side TCP/TLS overhead as if it were server-side latency.
+
+## Reproduction (Phase E)
+
+Build the client image:
+
+    cd scripts && docker build -t vllm-bench-client:v0.10.0 -f Dockerfile.bench .
+
+Set API key:
+
+    read -s -p "Paste API key: " GONKA_API_KEY && echo
+    export GONKA_API_KEY
+
+Run the matrix (with patched connection-pooling client):
+
+    bash scripts/run_matrix_gateway_v4_phaseE.sh
+
+The patched `backend_request_func.py` is mounted into the container at runtime; the runner script handles this automatically.
+
+Total wall-clock for Phase E v2 matrix: ~50 minutes including retries.
+Phase D for comparison: ~85 minutes for the same matrix shape.

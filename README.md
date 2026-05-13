@@ -72,3 +72,22 @@ After Phase C feedback, the gateway operations team adjusted rate limiting. Re-r
 See [REPORT.md](REPORT.md) "Addendum — Phase D" section for full data, updated findings, and 6 asks (3 still open from C, 3 new from D).
 
 **Phase D data:** [results/phaseD-gateway/](results/phaseD-gateway/) (5 clean runs + 2 partial + 4 absent runs documented in REPORT)
+
+---
+
+## Phase E Update (2026-05-13): Connection-reuse fix + node4 nginx 503 fix
+
+After Phase D feedback, ops fixed an nginx 503 misconfiguration on node4.gonka.ai AND hinted the benchmark client should reuse connections (which it didn't by default). Both addressed before re-running.
+
+**Headline:**
+- Mini-smoke (50 prompts c=4): **63.5 → 135.4 tok/s (2.1× throughput)**, TTFT P99 73s → 2.5s (**29× tighter**), success rate 47/50 → **50/50**
+- Matrix c=4 random: throughput **1.84× faster**, success 100%
+- Rate-limit error mix shifted from 503-dominant (Phase D) to **429-dominant** (Phase E)
+- **New finding (E-3):** at c=16, pooled connections see `ConnectionResetError` mid-stream — server actively closes keep-alive connections when rate-limit trips (rather than emitting 429 on the live connection)
+- **Cumulative per-key quota** still prevents single-key matrix benchmarks at c ≥ 16 (same as Phase D)
+
+See [REPORT.md](REPORT.md) "Addendum — Phase E" for full data, comparison with Phase D, 4 findings, and 9 asks (6 from C/D + 3 new from E).
+
+**Phase E data:** [results/phaseE-gateway/](results/phaseE-gateway/) (5 clean + 3 partial + 3 absent runs documented in REPORT)
+
+**Bonus finding (E-1):** The default vLLM `benchmark_serving.py` does NOT reuse connections (creates a fresh `aiohttp.ClientSession` per request → fresh TCP+TLS handshake every call). On rate-limited HTTPS endpoints this can hide ~2× of the API's real performance behind client-side overhead. The fix is a small upstream-friendly patch — see [scripts/patched/backend_request_func.py](scripts/patched/backend_request_func.py).

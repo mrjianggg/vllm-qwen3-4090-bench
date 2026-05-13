@@ -1,0 +1,29 @@
+INFO 05-12 23:41:07 [__init__.py:235] Automatically detected platform cuda.
+  0%|          | 0/200 [00:00<?, ?it/s]Namespace(backend='openai-chat', base_url='https://api.gonkascan.com', host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', dataset_name='sharegpt', dataset_path='/datasets/ShareGPT_V3_unfiltered_cleaned_split.json', no_stream=False, max_concurrency=64, model='Qwen/Qwen3-235B-A22B-Instruct-2507-FP8', tokenizer='/models/Qwen3-235B-A22B-Instruct-2507-FP8', use_beam_search=False, num_prompts=200, logprobs=None, request_rate=inf, burstiness=1.0, seed=42, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=['phase=E_gateway', 'dataset=sharegpt', 'concurrency=64'], result_dir='/results', result_filename='sharegpt_c64_n200.json', ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=256, random_input_len=1024, random_output_len=128, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+Initial test run completed. Starting main benchmark run...
+Traffic request rate: inf RPS.
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 64
+  0%|          | 1/200 [00:00<02:47,  1.19it/s] 20%|██        | 41/200 [00:01<00:03, 42.67it/s] 40%|████      | 81/200 [00:01<00:01, 78.01it/s] 47%|████▋     | 94/200 [00:01<00:01, 81.46it/s] 62%|██████▏   | 123/200 [00:01<00:00, 87.05it/s] 80%|████████  | 161/200 [00:02<00:00, 113.39it/s] 88%|████████▊ | 175/200 [00:02<00:00, 62.65it/s]  92%|█████████▎| 185/200 [00:04<00:00, 22.67it/s] 96%|█████████▌| 192/200 [00:05<00:00, 21.43it/s] 99%|█████████▉| 198/200 [00:08<00:00,  8.49it/s]100%|██████████| 200/200 [00:08<00:00, 23.30it/s]
+============ Serving Benchmark Result ============
+Successful requests:                     10        
+Benchmark duration (s):                  8.58      
+Total input tokens:                      3748      
+Total generated tokens:                  2547      
+Request throughput (req/s):              1.17      
+Output token throughput (tok/s):         296.76    
+Total Token throughput (tok/s):          733.46    
+---------------Time to First Token----------------
+Mean TTFT (ms):                          2156.17   
+Median TTFT (ms):                        2211.49   
+P99 TTFT (ms):                           2399.82   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          19.69     
+Median TPOT (ms):                        23.48     
+P99 TPOT (ms):                           24.38     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           19.63     
+Median ITL (ms):                         0.02      
+P99 ITL (ms):                            420.37    
+==================================================

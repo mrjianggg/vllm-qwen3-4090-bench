@@ -11,6 +11,23 @@ from dataclasses import dataclass, field
 from typing import Optional, Union
 
 import aiohttp
+
+# PATCH: Module-level shared TCPConnector for connection reuse
+# Without this, every request opens a fresh TCP + TLS connection,
+# inflating connection count and triggering connection-rate limits.
+_SHARED_CONNECTOR = None
+def _get_shared_connector():
+    global _SHARED_CONNECTOR
+    if _SHARED_CONNECTOR is None or _SHARED_CONNECTOR.closed:
+        _SHARED_CONNECTOR = aiohttp.TCPConnector(
+            limit=512,
+            limit_per_host=512,
+            keepalive_timeout=60,
+            ttl_dns_cache=300,
+            force_close=False,
+            enable_cleanup_closed=True,
+        )
+    return _SHARED_CONNECTOR
 import huggingface_hub.constants
 from tqdm.asyncio import tqdm
 from transformers import AutoTokenizer, PreTrainedTokenizer, PreTrainedTokenizerFast
@@ -57,7 +74,10 @@ async def async_request_tgi(
     assert api_url.endswith("generate_stream")
 
     async with aiohttp.ClientSession(
-        trust_env=True, timeout=AIOHTTP_TIMEOUT
+        trust_env=True,
+        timeout=AIOHTTP_TIMEOUT,
+        connector=_get_shared_connector(),
+        connector_owner=False,
     ) as session:
         params = {
             "max_new_tokens": request_func_input.output_len,
@@ -133,7 +153,10 @@ async def async_request_trt_llm(
     assert api_url.endswith("generate_stream")
 
     async with aiohttp.ClientSession(
-        trust_env=True, timeout=AIOHTTP_TIMEOUT
+        trust_env=True,
+        timeout=AIOHTTP_TIMEOUT,
+        connector=_get_shared_connector(),
+        connector_owner=False,
     ) as session:
         payload = {
             "accumulate_tokens": True,
@@ -201,7 +224,10 @@ async def async_request_deepspeed_mii(
     )
 
     async with aiohttp.ClientSession(
-        trust_env=True, timeout=AIOHTTP_TIMEOUT
+        trust_env=True,
+        timeout=AIOHTTP_TIMEOUT,
+        connector=_get_shared_connector(),
+        connector_owner=False,
     ) as session:
         payload = {
             "model": request_func_input.model,
@@ -262,7 +288,10 @@ async def async_request_openai_completions(
     )
 
     async with aiohttp.ClientSession(
-        trust_env=True, timeout=AIOHTTP_TIMEOUT
+        trust_env=True,
+        timeout=AIOHTTP_TIMEOUT,
+        connector=_get_shared_connector(),
+        connector_owner=False,
     ) as session:
         payload = {
             "model": request_func_input.model_name
@@ -360,7 +389,10 @@ async def async_request_openai_chat_completions(
     )
 
     async with aiohttp.ClientSession(
-        trust_env=True, timeout=AIOHTTP_TIMEOUT
+        trust_env=True,
+        timeout=AIOHTTP_TIMEOUT,
+        connector=_get_shared_connector(),
+        connector_owner=False,
     ) as session:
         # Patched for gonkascan compat: plain-string content unless multi-modal
         if request_func_input.multi_modal_content:
@@ -466,7 +498,10 @@ async def async_request_openai_audio(
     "or `translations`."
 
     async with aiohttp.ClientSession(
-        trust_env=True, timeout=AIOHTTP_TIMEOUT
+        trust_env=True,
+        timeout=AIOHTTP_TIMEOUT,
+        connector=_get_shared_connector(),
+        connector_owner=False,
     ) as session:
         content = [{"type": "text", "text": request_func_input.prompt}]
         payload = {

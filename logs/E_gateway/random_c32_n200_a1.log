@@ -1,0 +1,29 @@
+INFO 05-12 23:30:31 [__init__.py:235] Automatically detected platform cuda.
+  0%|          | 0/200 [00:00<?, ?it/s]Namespace(backend='openai-chat', base_url='https://api.gonkascan.com', host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', dataset_name='random', dataset_path=None, no_stream=False, max_concurrency=32, model='Qwen/Qwen3-235B-A22B-Instruct-2507-FP8', tokenizer='/models/Qwen3-235B-A22B-Instruct-2507-FP8', use_beam_search=False, num_prompts=200, logprobs=None, request_rate=inf, burstiness=1.0, seed=42, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=['phase=E_gateway', 'dataset=random', 'concurrency=32'], result_dir='/results', result_filename='random_c32_n200.json', ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, random_input_len=1024, random_output_len=256, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+Initial test run completed. Starting main benchmark run...
+Traffic request rate: inf RPS.
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 32
+  0%|          | 1/200 [00:00<03:01,  1.09it/s]  3%|▎         | 6/200 [00:01<00:34,  5.57it/s]  5%|▌         | 10/200 [00:01<00:22,  8.54it/s]  6%|▋         | 13/200 [00:01<00:20,  9.30it/s]  8%|▊         | 16/200 [00:01<00:17, 10.66it/s]  9%|▉         | 18/200 [00:02<00:17, 10.52it/s] 10%|█         | 21/200 [00:02<00:15, 11.65it/s] 12%|█▏        | 24/200 [00:02<00:15, 11.18it/s] 14%|█▍        | 28/200 [00:02<00:12, 13.55it/s] 18%|█▊        | 35/200 [00:03<00:08, 19.73it/s] 19%|█▉        | 38/200 [00:03<00:07, 20.76it/s] 22%|██▏       | 43/200 [00:03<00:06, 23.01it/s] 23%|██▎       | 46/200 [00:03<00:06, 23.58it/s] 25%|██▌       | 50/200 [00:03<00:06, 22.26it/s] 28%|██▊       | 57/200 [00:03<00:06, 23.57it/s] 30%|███       | 60/200 [00:04<00:05, 23.89it/s] 32%|███▎      | 65/200 [00:04<00:05, 25.24it/s] 34%|███▍      | 68/200 [00:04<00:05, 25.52it/s] 36%|███▌      | 72/200 [00:04<00:04, 28.48it/s] 38%|███▊      | 76/200 [00:04<00:04, 28.18it/s] 40%|████      | 81/200 [00:04<00:03, 32.29it/s] 46%|████▋     | 93/200 [00:04<00:02, 51.99it/s] 52%|█████▏    | 104/200 [00:04<00:01, 66.39it/s] 57%|█████▊    | 115/200 [00:05<00:01, 76.17it/s] 64%|██████▍   | 128/200 [00:05<00:00, 84.31it/s] 70%|███████   | 140/200 [00:05<00:00, 93.29it/s] 76%|███████▋  | 153/200 [00:05<00:00, 99.90it/s] 82%|████████▏ | 164/200 [00:05<00:00, 99.47it/s] 89%|████████▉ | 178/200 [00:05<00:00, 107.41it/s] 94%|█████████▍| 189/200 [00:05<00:00, 102.85it/s]100%|██████████| 200/200 [00:09<00:00,  9.83it/s] 100%|██████████| 200/200 [00:09<00:00, 21.36it/s]
+============ Serving Benchmark Result ============
+Successful requests:                     11        
+Benchmark duration (s):                  9.36      
+Total input tokens:                      11264     
+Total generated tokens:                  2400      
+Request throughput (req/s):              1.17      
+Output token throughput (tok/s):         256.30    
+Total Token throughput (tok/s):          1459.22   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          2634.32   
+Median TTFT (ms):                        2428.57   
+P99 TTFT (ms):                           5714.49   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          19.57     
+Median TPOT (ms):                        22.87     
+P99 TPOT (ms):                           23.63     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           19.33     
+Median ITL (ms):                         0.02      
+P99 ITL (ms):                            416.63    
+==================================================
